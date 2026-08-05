@@ -28,6 +28,8 @@ def test_repr():
     has_nulls(0.0)
     >>> s.has_dtype('x', 'y')
     has_dtype('x', 'y')
+    >>> s.duration()
+    duration()
     """
 
 
@@ -81,6 +83,19 @@ def test_dtype_selectors(df_module):
         assert df_module.name == "pandas"
         assert s.any_date().expand(df) == ["datetime-col"]
         assert s.object().expand(df) == df.dtypes[df.dtypes == object].index.tolist()
+
+
+def test_duration_selector(df_module):
+    from datetime import timedelta
+
+    df = df_module.make_dataframe(
+        {
+            "delay": [timedelta(hours=1), timedelta(days=2)],
+            "label": ["a", "b"],
+        }
+    )
+    assert s.duration().expand(df) == ["delay"]
+    assert s.any_date().expand(df) == []
 
 
 def test_has_dtype(df_module):

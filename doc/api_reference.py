@@ -90,6 +90,7 @@ API_REFERENCE = {
                     "SimilarityEncoder",
                     "ToCategorical",
                     "DatetimeEncoder",
+                    "DurationEncoder",
                     "SessionEncoder",
                     "ToDatetime",
                     "ToFloat",

@@ -12,6 +12,12 @@ Ongoing development
 
 New Features
 ------------
+- The :class:`DurationEncoder` extracts numeric features from duration columns
+  (pandas ``timedelta64`` / polars ``Duration``). :class:`TableVectorizer` gains a
+  ``duration`` parameter (default ``DurationEncoder()``) that routes duration
+  columns to this transformer. A new :func:`skrub.selectors.duration` selector
+  selects duration columns. :class:`ToFloat` and :class:`ToStr` reject duration
+  columns.
 
 Changes
 -------
@@ -38,6 +44,8 @@ Changes
   containing the full X and y before splitting.
 
   :pr:`2213` by :user:`Jérôme Dockès <jeromedockes>`.
+- :class:`TableVectorizer` no longer converts duration columns to float seconds
+  during preprocessing; they are handled by the ``duration`` transformer instead.
 
 - Added support in :func:`tabular_pipeline` for estimators instantiated from either
   :class:`tabicl.TabICLClassifier` or :class:`tabicl.TabICLRegressor` with recommended

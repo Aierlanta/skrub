@@ -13,6 +13,13 @@ Ongoing development
 New Features
 ------------
 
+- Added :class:`~skrub.DurationEncoder` to extract numeric features from
+  duration / timedelta columns (``timedelta64`` in pandas, ``Duration`` in
+  polars). :class:`~skrub.TableVectorizer` gains a ``duration`` parameter
+  (default ``DurationEncoder()``) that routes duration columns to this
+  transformer. :func:`skrub.selectors.duration` selects duration columns, and
+  :class:`~skrub.ToFloat` / :class:`~skrub.ToStr` reject them.
+
 Changes
 -------
 - :func:`patch_display` now uses a minimal, faster TableReport without plots or

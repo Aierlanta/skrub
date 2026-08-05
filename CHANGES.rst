@@ -13,6 +13,14 @@ Ongoing development
 New Features
 ------------
 
+- Added :class:`DurationEncoder` to extract numeric features from duration /
+  timedelta columns (``total_seconds``, day and remainder components,
+  ``log1p_total_seconds``, and optional cyclical day features).
+  :class:`TableVectorizer` gains a ``duration`` parameter (default
+  ``DurationEncoder()``) that routes duration columns to this transformer.
+  A new :func:`skrub.selectors.duration` selector selects duration columns.
+  :class:`ToFloat` and :class:`ToStr` now reject duration columns.
+
 Changes
 -------
 - :func:`patch_display` now uses a minimal, faster TableReport without plots or

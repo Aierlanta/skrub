@@ -33,6 +33,8 @@ def test_to_str(df_module):
 
 @skip_polars_installed_without_pyarrow
 def test_rejected_columns(df_module):
+    from datetime import timedelta
+
     columns = [
         ToDatetime().fit_transform(df_module.make_column("", ["2020-02-02"])),
         sbd.to_categorical(df_module.make_column("", ["a", "b"])),
@@ -42,6 +44,12 @@ def test_rejected_columns(df_module):
             ToStr().fit_transform(col)
         to_str = ToStr().fit(df_module.make_column("", [""]))
         assert sbd.is_string(to_str.transform(col))
+
+    duration_col = df_module.make_column(
+        "", [timedelta(days=1), timedelta(hours=2)]
+    )
+    with pytest.raises(RejectColumn):
+        ToStr().fit_transform(duration_col)
 
 
 def test_pandas_string():

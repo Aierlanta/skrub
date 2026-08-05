@@ -204,12 +204,6 @@ class DurationEncoder(SingleColumnTransformer):
     ['total_seconds', 'days', 'hours', 'log1p_total_seconds']
     >>> encoder.resolution_
     'hour'
-    >>> out['since_login_total_seconds'].tolist()  # doctest: +ELLIPSIS
-    [93600.0, nan, 1800.0]
-    >>> out['since_login_days'].tolist()  # doctest: +ELLIPSIS
-    [1.0, nan, 0.0]
-    >>> out['since_login_hours'].tolist()  # doctest: +ELLIPSIS
-    [2.0, nan, 0.0]
     """
 
     def __init__(

@@ -545,10 +545,8 @@ def duration():
     ...         label=["a", "b"],
     ...     )
     ... )
-    >>> s.select(df, s.duration())
-             delay
-    0     0 days 01:00:00
-    1     2 days 00:00:00
+    >>> s.duration().expand(df)
+    ['delay']
 
     """
     return Filter(sbd.is_duration, name="duration")

@@ -1109,3 +1109,32 @@ def test_pipeline_in_table_vectorizer(df_module):
     fit_transform_result = tv.fit_transform(df)
     transform_result = tv.transform(df)
     assert fit_transform_result.shape == transform_result.shape == (2, 4)
+
+
+def test_duration_encoder_in_table_vectorizer(df_module):
+    from datetime import timedelta
+
+    from numpy.testing import assert_array_almost_equal
+
+    from skrub import DurationEncoder
+
+    df = df_module.make_dataframe(
+        {
+            "duration": [
+                timedelta(seconds=3600),
+                timedelta(milliseconds=123),
+                timedelta(days=1),
+                timedelta(microseconds=456),
+            ]
+        }
+    )
+    vectorizer = TableVectorizer()
+    transformed = vectorizer.fit_transform(df)
+    assert "duration" in vectorizer.kind_to_columns_["duration"]
+    assert isinstance(vectorizer.transformers_["duration"], DurationEncoder)
+    total_col = "duration_total_seconds"
+    assert total_col in sbd.column_names(transformed)
+    assert_array_almost_equal(
+        sbd.to_numpy(sbd.col(transformed, total_col)),
+        [3600.0, 0.123, 86400.0, 0.000456],
+    )

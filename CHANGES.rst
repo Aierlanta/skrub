@@ -11,6 +11,12 @@ Ongoing Development
 
 New Features
 ------------
+- Added :class:`DurationEncoder` to extract numeric features from duration
+  (pandas ``timedelta64`` / polars ``Duration``) columns. :class:`TableVectorizer`
+  gains a ``duration`` parameter (default ``DurationEncoder()``) that routes
+  duration columns to this transformer. A new :func:`selectors.duration`
+  selector matches duration columns. :class:`ToFloat` and :class:`ToStr` now
+  reject duration columns so they keep their dtype through preprocessing.
 - The ``eager_data_ops`` :ref:`configuration
   <user_guide_configuration_parameters>` option has been added. When set to
   False, no previews are computed and validation is deferred until the DataOp is

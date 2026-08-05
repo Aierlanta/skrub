@@ -2,6 +2,7 @@
 .. |Cleaner| replace:: :class:`~skrub.Cleaner`
 .. |DropUninformative| replace:: :class:`~skrub.DropUninformative`
 .. |DatetimeEncoder| replace:: :class:`~skrub.DatetimeEncoder`
+.. |DurationEncoder| replace:: :class:`~skrub.DurationEncoder`
 .. |StringEncoder| replace:: :class:`~skrub.StringEncoder`
 .. |OneHotEncoder| replace:: :class:`~sklearn.preprocessing.OneHotEncoder`
 .. |OrdinalEncoder| replace:: :class:`~sklearn.preprocessing.OrdinalEncoder`
@@ -49,6 +50,7 @@ are the following:
 - **Low-cardinality categorical columns**: scikit-learn |OneHotEncoder|
 - **Numeric columns**: "passthrough" (no transformation)
 - **Datetime columns**: |DatetimeEncoder|
+- **Duration columns**: |DurationEncoder|
 
 **High cardinality** categorical columns are those with more than 40 unique values,
 while all other categorical columns are considered **low cardinality**: the

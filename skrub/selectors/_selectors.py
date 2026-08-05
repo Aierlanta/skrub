@@ -13,6 +13,7 @@ __all__ = [
     "float",
     "has_dtype",
     "any_date",
+    "duration",
     "categorical",
     "string",
     "object",
@@ -510,6 +511,42 @@ def any_date():
 
     """
     return Filter(sbd.is_any_date, name="any_date")
+
+
+def duration():
+    """Select columns that have a Duration / timedelta data type.
+
+    Notes
+    -----
+    In pandas this selects ``timedelta64`` columns. In polars this selects
+    columns with ``Duration`` dtype. String columns that look like durations
+    are not selected.
+
+    See Also
+    --------
+    any_date :
+        Select date / datetime columns.
+
+    skrub.DurationEncoder :
+        Encode duration columns into numeric features for machine learning.
+
+    Examples
+    --------
+    >>> from datetime import timedelta
+    >>> from skrub import selectors as s
+    >>> import pandas as pd
+    >>> df = pd.DataFrame(
+    ...     dict(
+    ...         delay=[timedelta(hours=1), timedelta(days=2)],
+    ...         value=[1.5, 2.5],
+    ...     )
+    ... )
+    >>> s.select(df, s.duration())
+              delay
+    0 0 days 01:00:00
+    1 2 days 00:00:00
+    """
+    return Filter(sbd.is_duration, name="duration")
 
 
 def categorical():

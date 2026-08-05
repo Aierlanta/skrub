@@ -41,7 +41,9 @@ from ._datetime_encoder import DatetimeEncoder
 from ._deduplicate import deduplicate
 from ._drop_similar import DropSimilar
 from ._drop_uninformative import DropUninformative
+from ._duration_encoder import DurationEncoder
 from ._duration_to_float import DurationToFloat
+
 from ._fuzzy_join import fuzzy_join
 from ._gap_encoder import GapEncoder
 from ._interpolation_joiner import InterpolationJoiner
@@ -79,6 +81,7 @@ __all__ = [
     "tabular_pipeline",
     "ApplyToCols",
     "DatetimeEncoder",
+    "DurationEncoder",
     "DurationToFloat",
     "ToDatetime",
     "ToFloat",

@@ -13,6 +13,13 @@ Ongoing development
 New Features
 ------------
 
+- The :class:`DurationEncoder` extracts numeric features from duration /
+  ``timedelta`` columns (pandas ``timedelta64`` / polars ``Duration``).
+  :class:`TableVectorizer` gains a ``duration`` parameter (default
+  ``DurationEncoder()``) that routes duration columns to this transformer.
+  :func:`skrub.selectors.duration` selects duration columns. :class:`ToFloat`
+  and :class:`ToStr` reject duration columns.
+
 Changes
 -------
 - :func:`patch_display` now uses a minimal, faster TableReport without plots or

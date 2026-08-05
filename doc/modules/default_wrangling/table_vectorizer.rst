@@ -49,6 +49,7 @@ are the following:
 - **Low-cardinality categorical columns**: scikit-learn |OneHotEncoder|
 - **Numeric columns**: "passthrough" (no transformation)
 - **Datetime columns**: |DatetimeEncoder|
+- **Duration columns**: :class:`~skrub.DurationEncoder`
 
 **High cardinality** categorical columns are those with more than 40 unique values,
 while all other categorical columns are considered **low cardinality**: the

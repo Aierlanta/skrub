@@ -753,10 +753,14 @@ def is_numeric(col):
 
 @is_numeric.specialize("pandas", argument_type="Column")
 def _is_numeric_pandas(col):
-    # polars and pandas disagree about whether Booleans are numbers
-    return pandas.api.types.is_numeric_dtype(
-        col
-    ) and not pandas.api.types.is_bool_dtype(col)
+    # polars and pandas disagree about whether Booleans are numbers.
+    # pandas treats timedelta as numeric; we exclude it so duration columns
+    # are handled by duration-aware transformers instead.
+    return (
+        pandas.api.types.is_numeric_dtype(col)
+        and not pandas.api.types.is_bool_dtype(col)
+        and not pandas.api.types.is_timedelta64_dtype(col)
+    )
 
 
 @is_numeric.specialize("polars", argument_type="Column")

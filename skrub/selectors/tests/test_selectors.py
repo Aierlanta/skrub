@@ -82,6 +82,19 @@ def test_dtype_selectors(df_module):
         assert s.any_date().expand(df) == ["datetime-col"]
         assert s.object().expand(df) == df.dtypes[df.dtypes == object].index.tolist()
 
+    from datetime import timedelta
+
+    dur_values = [timedelta(days=1), None, timedelta(hours=2), None]
+    if df_module.description == "pandas-nullable-dtypes":
+        import pandas as pd
+
+        dur_col = pd.Series(dur_values, name="dur-col")
+    else:
+        dur_col = df_module.make_column("dur-col", dur_values)
+    df_with_dur = sbd.make_dataframe_like(df, sbd.to_column_list(df) + [dur_col])
+    assert s.duration().expand(df_with_dur) == ["dur-col"]
+    assert "dur-col" not in s.any_date().expand(df_with_dur)
+
 
 def test_has_dtype(df_module):
     df = df_module.make_dataframe(

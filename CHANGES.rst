@@ -12,6 +12,12 @@ Ongoing development
 
 New Features
 ------------
+- Added :class:`DurationEncoder` to extract numeric features from duration
+  (pandas ``timedelta64`` / polars ``Duration``) columns. :class:`TableVectorizer`
+  gains a ``duration`` parameter (default ``DurationEncoder()``) that routes
+  duration columns to this transformer. A new :func:`selectors.duration`
+  selector matches duration columns. :class:`ToFloat` and :class:`ToStr` now
+  reject duration columns so they keep their dtype through preprocessing.
 
 Changes
 -------

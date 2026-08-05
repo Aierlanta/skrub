@@ -83,6 +83,20 @@ def test_dtype_selectors(df_module):
         assert s.object().expand(df) == df.dtypes[df.dtypes == object].index.tolist()
 
 
+def test_duration_selector(df_module):
+    from datetime import timedelta
+
+    df = df_module.make_dataframe(
+        {
+            "delay": [timedelta(hours=1), timedelta(days=2)],
+            "value": [1.5, 2.5],
+            "label": ["a", "b"],
+        }
+    )
+    assert s.duration().expand(df) == ["delay"]
+    assert s.duration().expand(df_module.example_dataframe) == []
+
+
 def test_has_dtype(df_module):
     df = df_module.make_dataframe(
         {

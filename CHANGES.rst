@@ -12,6 +12,12 @@ Ongoing development
 
 New Features
 ------------
+- The :class:`DurationEncoder` extracts numeric features from duration
+  (timedelta) columns. :class:`TableVectorizer` gains a ``duration`` parameter
+  (defaulting to :class:`DurationEncoder`) that routes duration columns to this
+  transformer. A new :func:`~skrub.selectors.duration` selector selects duration
+  columns. :class:`ToFloat` and :class:`ToStr` now reject duration columns.
+
 
 Changes
 -------
@@ -46,6 +52,11 @@ Changes
 
   :pr:`2222` by :user:`Ashwin V. Mohanan <ashwinvis>`, with guidance from
   :user:`Jérôme Dockès <jeromedockes>`.
+
+- :class:`TableVectorizer` no longer converts duration columns to total seconds
+  via :class:`DurationToFloat` during preprocessing. Duration columns are instead
+  handled by the new ``duration`` transformer (default :class:`DurationEncoder`).
+  :class:`DurationToFloat` remains available for standalone use.
 
 
 Bugfixes

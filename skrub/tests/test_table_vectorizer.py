@@ -1262,16 +1262,18 @@ def test_duration_to_float(df_module):
         }
     )
 
-    expected = df_module.make_dataframe(
-        {
-            "duration": [3600.0, 0.123, 86400.0, 0.000456],
-        }
-    )
+    # The TableVectorizer routes duration columns to DurationEncoder
+    from skrub import DurationEncoder
 
-    # The TableVectorizer should convert to float
     vectorizer = TableVectorizer()
     transformed = vectorizer.fit_transform(df)
-    assert_array_almost_equal(transformed["duration"], expected["duration"])
+    assert vectorizer.column_to_kind_["duration"] == "duration"
+    assert isinstance(vectorizer.transformers_["duration"], DurationEncoder)
+    assert "duration_total_seconds" in sbd.column_names(transformed)
+    assert_array_almost_equal(
+        transformed["duration_total_seconds"],
+        [3600.0, 0.123, 86400.0, 0.000456],
+    )
 
     # The Cleaner should not alter the dtype
     vectorizer = Cleaner()

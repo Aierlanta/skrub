@@ -78,6 +78,21 @@ def test_dtype_selectors(df_module):
         assert df_module.name == "pandas"
         assert s.any_date().expand(df) == ["datetime-col"]
 
+    # duration selector
+    import datetime
+
+    dur_col = sbd.rename(
+        df_module.make_column(
+            "dur-col",
+            [datetime.timedelta(days=1), datetime.timedelta(hours=2), None, None][
+                : sbd.shape(df)[0]
+            ],
+        ),
+        "dur-col",
+    )
+    df_with_dur = sbd.make_dataframe_like(df, sbd.to_column_list(df) + [dur_col])
+    assert s.duration().expand(df_with_dur) == ["dur-col"]
+
 
 def test_dtype_pandas_object():
     # Testing for behavior with object and string columns

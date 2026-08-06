@@ -39,7 +39,7 @@ class ToFloat(SingleColumnTransformer):
     """
     Convert a column to 32-bit floating-point numbers.
 
-    No conversion is attempted if the column has a datetime or categorical
+    No conversion is attempted if the column has a datetime, duration or categorical
     dtype; a ``RejectColumn`` exception is raised.
 
     Otherwise, we attempt to convert the column to float32. If the conversion
@@ -192,7 +192,7 @@ class ToFloat(SingleColumnTransformer):
     1    NaN
     dtype: float32
 
-    Categorical and datetime columns are always rejected:
+    Categorical, datetime and duration columns are always rejected:
 
     >>> s = pd.Series(['1.1', '2.2'], dtype='category', name='s')
     >>> s
@@ -283,7 +283,11 @@ class ToFloat(SingleColumnTransformer):
         if self._thousand == self.decimal:
             raise ValueError("The thousand and decimal separators must differ.")
 
-        if sbd.is_any_date(column) or sbd.is_categorical(column):
+        if (
+            sbd.is_any_date(column)
+            or sbd.is_categorical(column)
+            or sbd.is_duration(column)
+        ):
             raise RejectColumn(
                 f"Refusing to cast column {sbd.name(column)!r} "
                 f"with dtype '{sbd.dtype(column)}' to numbers."

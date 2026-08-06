@@ -33,10 +33,13 @@ def test_to_float(values, df_module):
 
 @skip_polars_installed_without_pyarrow
 def test_rejected_columns(df_module):
+    from datetime import timedelta
+
     columns = [
         df_module.make_column("c", ["1", "2", "hello"]),
         ToDatetime().fit_transform(df_module.make_column("c", ["2020-02-02"])),
         ToCategorical().fit_transform(df_module.make_column("c", ["1", "2"])),
+        df_module.make_column("c", [timedelta(days=1), timedelta(hours=2)]),
     ]
     for col in columns:
         with pytest.raises(RejectColumn):

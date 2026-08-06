@@ -33,9 +33,12 @@ def test_to_str(df_module):
 
 @skip_polars_installed_without_pyarrow
 def test_rejected_columns(df_module):
+    from datetime import timedelta
+
     columns = [
         ToDatetime().fit_transform(df_module.make_column("", ["2020-02-02"])),
         sbd.to_categorical(df_module.make_column("", ["a", "b"])),
+        df_module.make_column("", [timedelta(days=1), timedelta(hours=2)]),
     ]
     for col in columns:
         with pytest.raises(RejectColumn):

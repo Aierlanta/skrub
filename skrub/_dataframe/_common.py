@@ -872,14 +872,14 @@ def _to_string_pandas(col):
 def _to_string_polars(col):
     # polars raises an error when trying to cast those types to string directly
     # so we have to use map_elements
-    if col.dtype not in (pl.Object, pl.List, pl.Array):
-        return _cast_polars(col, pl.String)
-    # polars emits a performance warning when using map_elements
-    with warnings.catch_warnings():
-        warnings.filterwarnings(
-            "ignore", category=pl.exceptions.PolarsInefficientMapWarning
-        )
-        return col.map_elements(str, return_dtype=pl.String)
+    if col.dtype in (pl.Object, pl.List, pl.Array) or col.dtype == pl.Duration:
+        # polars emits a performance warning when using map_elements
+        with warnings.catch_warnings():
+            warnings.filterwarnings(
+                "ignore", category=pl.exceptions.PolarsInefficientMapWarning
+            )
+            return col.map_elements(str, return_dtype=pl.String)
+    return _cast_polars(col, pl.String)
 
 
 @dispatch

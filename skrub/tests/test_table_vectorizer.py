@@ -1250,7 +1250,7 @@ def test_pipeline_in_table_vectorizer(df_module):
     assert fit_transform_result.shape == transform_result.shape == (2, 4)
 
 
-def test_duration_to_float(df_module):
+def test_duration_encoding(df_module):
     df = df_module.make_dataframe(
         {
             "duration": [
@@ -1262,18 +1262,13 @@ def test_duration_to_float(df_module):
         }
     )
 
-    expected = df_module.make_dataframe(
-        {
-            "duration": [3600.0, 0.123, 86400.0, 0.000456],
-        }
-    )
-
-    # The TableVectorizer should convert to float
     vectorizer = TableVectorizer()
     transformed = vectorizer.fit_transform(df)
-    assert_array_almost_equal(transformed["duration"], expected["duration"])
+    assert "duration" in vectorizer.kind_to_columns_["duration"]
+    assert any(c.startswith("duration_") for c in sbd.column_names(transformed))
+    assert vectorizer.column_to_kind_["duration"] == "duration"
 
     # The Cleaner should not alter the dtype
-    vectorizer = Cleaner()
-    transformed = vectorizer.fit_transform(df)
-    df_module.assert_column_equal(transformed["duration"], df["duration"])
+    cleaner = Cleaner()
+    cleaned = cleaner.fit_transform(df)
+    df_module.assert_column_equal(cleaned["duration"], df["duration"])

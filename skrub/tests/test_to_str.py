@@ -44,6 +44,14 @@ def test_rejected_columns(df_module):
         assert sbd.is_string(to_str.transform(col))
 
 
+def test_rejects_duration(df_module):
+    from datetime import timedelta
+
+    col = df_module.make_column("", [timedelta(days=1), timedelta(hours=2)])
+    with pytest.raises(RejectColumn, match="to strings"):
+        ToStr().fit_transform(col)
+
+
 def test_pandas_string():
     s = pd.Series(["a", "b"], dtype="string")
 

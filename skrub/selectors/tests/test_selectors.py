@@ -52,9 +52,17 @@ def test_regex(df_module):
 
 
 def test_dtype_selectors(df_module):
+    from datetime import timedelta
+
     df = df_module.example_dataframe
     cat_col = sbd.rename(sbd.to_categorical(sbd.col(df, "str-col")), "cat-col")
-    df = sbd.make_dataframe_like(df, sbd.to_column_list(df) + [cat_col])
+    duration_col = sbd.rename(
+        df_module.make_column("duration-col", [timedelta(hours=1), None, None, None]),
+        "duration-col",
+    )
+    df = sbd.make_dataframe_like(
+        df, sbd.to_column_list(df) + [cat_col, duration_col]
+    )
     assert s.numeric().expand(df) == ["int-col", "int-not-null-col", "float-col"]
     assert (s.numeric() | s.boolean()).expand(df) == [
         "int-col",
@@ -73,6 +81,7 @@ def test_dtype_selectors(df_module):
     assert s.float().expand(df) == float_cols
     assert s.string().expand(df) == ["str-col"]
     assert s.categorical().expand(df) == ["cat-col"]
+    assert s.duration().expand(df) == ["duration-col"]
     if df_module.name == "polars":
         assert s.any_date().expand(df) == ["datetime-col", "date-col"]
         assert s.object().expand(df) == []
